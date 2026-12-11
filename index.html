@@ -115,7 +115,7 @@
               <input type="radio" name="nota" id="nota2" value="2"><label for="nota2" title="2 estrelas">★</label>
               <input type="radio" name="nota" id="nota3" value="3"><label for="nota3" title="3 estrelas">★</label>
               <input type="radio" name="nota" id="nota4" value="4"><label for="nota4" title="4 estrelas">★</label>
-              <input type="radio" name="nota" id="nota5" value="5" checked><label for="nota5" title="5 estrelas">★</label>
+              <input type="radio" name="nota" id="nota5" value="5"><label for="nota5" title="5 estrelas">★</label>
             </div>
           </fieldset>
           <label class="campo">
@@ -265,10 +265,16 @@
     e.preventDefault();
     var nome = document.getElementById('nome').value.trim();
     var texto = document.getElementById('depoimento').value.trim();
-    var nota = parseInt((form.querySelector('input[name="nota"]:checked') || {}).value, 10) || 5;
+    var nota = parseInt((form.querySelector('input[name="nota"]:checked') || {}).value, 10) || 0;
 
     if (!nome || !texto) {
       status.textContent = 'Escreva seu nome e o depoimento para enviar.';
+      status.className = 'status status-erro';
+      return;
+    }
+
+    if (!nota) {
+      status.textContent = 'Escolha uma nota de 1 a 5 estrelas.';
       status.className = 'status status-erro';
       return;
     }
@@ -278,8 +284,7 @@
     salvar(lista);
     render();
     form.reset();
-    document.getElementById('nota5').checked = true;
-    status.textContent = 'Avaliação enviada. Obrigada pelo carinho!';
+    status.textContent = 'Avaliação enviada. Obrigado pelo carinho!';
     status.className = 'status status-ok';
   });
 
